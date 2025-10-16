@@ -1,0 +1,42 @@
+﻿@{
+    ViewBag.Title = "رزرو کتاب";
+    var books = ViewBag.Books as List<LibrarySystem.Models.Book>;
+    var searchQuery = ViewBag.SearchQuery as string;
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">رزرو کتاب</h2>
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="searchQuery" class="form-control" placeholder="جستجوی کتاب" value="@searchQuery" />
+            <button type="submit" class="btn btn-primary">جستجو</button>
+        </div>
+    </form>
+
+    @if (books != null && books.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var book in books)
+            {
+                <div class="col mb-4">
+                    <div class="card h-100">
+                        <img src="@book.ImagePath" class="card-img-top" alt="@book.Name" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">@book.Name</h5>
+                            <p class="card-text text-truncate">@book.Description</p>
+                            <p>موجودی: @book.Stock</p>
+                            <form method="post" asp-action="ReserveBook">
+                                <input type="hidden" name="bookId" value="@book.Id" />
+                                <button type="submit" class="btn btn-success w-100">رزرو</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning text-center">کتابی برای نمایش موجود نیست.</div>
+    }
+</div>

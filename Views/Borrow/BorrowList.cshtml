@@ -1,0 +1,38 @@
+﻿@model IEnumerable<LibrarySystem.Models.BorrowRecord>
+
+<div class="container">
+    <h2 class="text-center my-4">گزارش امانت‌ها</h2>
+
+    <form asp-controller="Borrow" asp-action="FilterByDate" method="post" class="mb-4">
+        <div class="row">
+            <div class="col-md-8">
+                <input type="date" name="BorrowDateFilter" class="form-control" placeholder="تاریخ امانت">
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary btn-block">فیلتر بر اساس تاریخ</button>
+            </div>
+        </div>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>نام کتاب</th>
+                <th>نام کاربر</th>
+                <th>تاریخ امانت</th>
+                <th>تاریخ تحویل</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var record in Model)
+            {
+                <tr>
+                    <td>@record.Book.Name</td>
+                    <td>@record.User.FirstName</td>
+                    <td>@record.BorrowDate.ToShortDateString()</td>
+                    <td>@(record.ReturnDate.HasValue ? record.ReturnDate.Value.ToShortDateString() : "هنوز تحویل داده نشده")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

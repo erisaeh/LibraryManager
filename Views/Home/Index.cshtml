@@ -1,0 +1,117 @@
+﻿<div class="container">
+    <h1 class="display-5 text-center"> سامانه کتابخانه </h1>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+
+        <!-- رزرو کتاب -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img class="card-img-top" src="~/images/reservation1.jpg" alt="رزرو کتاب">
+                <div class="card-body">
+                    <p class="card-text">رزرو کتاب</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="Reservation" asp-action="ReserveBook">
+                            رزرو کتاب
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- رزروهای من -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img class="card-img-top" src="~/images/search.jpg" alt="رزروهای من">
+                <div class="card-body">
+                    <p class="card-text">مشاهده رزروهای من</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="Reservation" asp-action="MyReservations">
+                            رزروهای من
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- گزارش امانت‌ها -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img class="card-img-top" src="~/images/BorrowReport.jpg" alt="گزارش امانت‌ها">
+                <div class="card-body">
+                    <p class="card-text">گزارش امانت‌ها</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="Borrow" asp-action="BorrowList">
+                            مشاهده امانت‌ها
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (User.IsInRole("Admin") || User.IsInRole("AdminMain"))
+        {
+            <!-- مدیریت امانت‌ها -->
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <img class="card-img-top" src="~/images/returnboook.jpg" alt="مدیریت امانت‌ها">
+                    <div class="card-body">
+                        <p class="card-text">مدیریت امانت‌ها</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Borrow" asp-action="ManageBorrows">
+                                مدیریت امانت‌ها
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- افزودن کتاب -->
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <img class="card-img-top" src="~/images/Add_Book.jpeg" alt="افزودن کتاب">
+                    <div class="card-body">
+                        <p class="card-text">افزودن کتاب جدید</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Book" asp-action="AddBook">
+                                افزودن کتاب
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مدیریت رزرو کتاب‌ها -->
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <img class="card-img-top" src="~/images/general-vintage-dkkdk.jpg" alt="مدیریت رزرو کتاب ها">
+                    <div class="card-body">
+                        <p class="card-text">مدیریت رزرو کتاب‌ها</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Reservation" asp-action="AdminViewReservations">
+                                مشاهده رزروها
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (User.IsInRole("AdminMain"))
+        {
+            <!-- تغییر نقش کاربران -->
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <img class="card-img-top" src="~/images/AddUser.png" alt="تغییر نقش">
+                    <div class="card-body">
+                        <p class="card-text">مدیریت کاربران</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Admin" asp-action="ManageUsers">
+                                تغییر نقش
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

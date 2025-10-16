@@ -1,0 +1,17 @@
+﻿@model LibrarySystem.Models.BorrowRecord
+
+<form asp-action="BorrowBook" method="post">
+    <div class="mb-3">
+        <label for="BookId" class="form-label">کتاب</label>
+        <select asp-for="BookId" asp-items="@(new SelectList(ViewBag.Books, "Id", "Name"))" class="form-control"></select>
+    </div>
+    <div class="mb-3">
+        <label for="Email" class="form-label">ایمیل کاربر</label>
+        <select asp-for="Email" asp-items="@(new SelectList(ViewBag.Users, "Email", "Email"))" class="form-control"></select>
+    </div>
+    <div class="mb-3">
+        <label for="BorrowDate" class="form-label">تاریخ امانت</label>
+        <input type="date" asp-for="BorrowDate" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">ثبت امانت</button>
+</form>

@@ -1,0 +1,25 @@
+﻿@model List<LibrarySystem.Models.User>
+
+<div class="container mt-3">
+    <h2 class="text-center mb-4">لیست کاربران</h2>
+    <a asp-controller="Admin" asp-action="Register" class="btn btn-primary mb-3">افزودن کاربر جدید</a>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ایمیل</th>
+                <th>نام</th>
+                <th>نام خانوادگی</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Email</td>
+                    <td>@user.FirstName</td>
+                    <td>@user.LastName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

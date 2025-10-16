@@ -1,0 +1,25 @@
+﻿@model LibrarySystem.Models.Book
+
+<form asp-action="AddBook" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">نام کتاب</label>
+        <input asp-for="Name" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">توضیحات</label>
+        <textarea asp-for="Description" class="form-control" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ImageFile" class="form-label">تصویر کتاب </label>
+        <input asp-for="ImageFile" type="file" class="form-control" id="Image" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Stock" class="form-label">تعداد موجود</label>
+        <input asp-for="Stock" type="number" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">اضافه کردن</button>
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Message</div>
+    }
+</form>

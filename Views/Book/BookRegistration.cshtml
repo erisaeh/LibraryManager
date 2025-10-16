@@ -1,0 +1,48 @@
+﻿@model IEnumerable<LibrarySystem.Models.Reservation>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">مدیریت ثبت رزرو کتاب‌ها</h2>
+
+    @if (Model.Any())
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>نام کتاب</th>
+                    <th>نام کاربر</th>
+                    <th>ایمیل</th>
+                    <th>تاریخ رزرو</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reservation in Model)
+                {
+                    <tr>
+                        <td>@reservation.Book.Name</td>
+                        <td>@reservation.User.FirstName @reservation.User.LastName</td>
+                        <td>@reservation.User.Email</td>
+                        <td>@reservation.ReservationDate.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <!-- دکمه تایید -->
+                            <form asp-action="ApproveReservation" method="post" style="display:inline;">
+                                <input type="hidden" name="reservationId" value="@reservation.Id" />
+                                <button type="submit" class="btn btn-success">تایید</button>
+                            </form>
+
+                            <!-- دکمه رد -->
+                            <form asp-action="RejectReservation" method="post" style="display:inline;">
+                                <input type="hidden" name="reservationId" value="@reservation.Id" />
+                                <button type="submit" class="btn btn-danger">رد</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-center">رزروی یافت نشد.</p>
+    }
+</div>

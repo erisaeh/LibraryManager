@@ -1,0 +1,32 @@
+﻿<div class="container mt-3">
+    <h2 class="text-center mb-4">گزارش امانت‌ها</h2>
+    <form asp-action="FilterByDate" method="get" class="mb-4">
+        <div class="row">
+            <div class="col-md-4">
+                <input type="date" name="date" class="form-control" placeholder="تاریخ">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary">جستجو</button>
+            </div>
+        </div>
+    </form>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>نام کتاب</th>
+                <th>نام کاربر</th>
+                <th>تاریخ امانت</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var record in Model)
+            {
+                <tr>
+                    <td>@record.Book.Name</td>
+                    <td>@record.User.Name</td>
+                    <td>@record.BorrowDate.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

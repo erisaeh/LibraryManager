@@ -1,0 +1,37 @@
+﻿@model IEnumerable<LibrarySystem.Models.Reservation>
+
+<div class="container mt-5">
+    <h2 class="text-center">مدیریت رزرو کتاب‌ها</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>کتاب</th>
+                <th>کاربر</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Count() > 0)
+            {
+                @foreach (var reservation in Model)
+                {
+                    <tr>
+                        <td>@reservation.Book.Name</td>
+                        <td>@reservation.User.FirstName @reservation.User.LastName (@reservation.Email)</td>
+                        <td>
+                            <form asp-action="ApproveReservation" method="post" style="display: inline;">
+                                <input type="hidden" name="reservationId" value="@reservation.Id" />
+                                <button type="submit" class="btn btn-success">تایید</button>
+                            </form>
+                            <form asp-action="RejectReservation" method="post" style="display: inline;">
+                                <input type="hidden" name="reservationId" value="@reservation.Id" />
+                                <button type="submit" class="btn btn-danger">رد</button>
+                                <textarea name="reason" class="form-control mb-2" placeholder="دلیل رد" required></textarea>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

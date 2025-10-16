@@ -1,0 +1,29 @@
+﻿@model IEnumerable<LibrarySystem.Models.Reservation>
+
+<div class="container">
+    <h2 class="text-center my-4">رزروهای فعال</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>نام کتاب</th>
+                <th>تاریخ رزرو</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var reservation in Model)
+            {
+                <tr>
+                    <td>@reservation.Book.Name</td>
+                    <td>@reservation.ReservationDate.ToShortDateString()</td>
+                    <td>
+                        <form asp-action="FinalizeReservation" method="post">
+                            <input type="hidden" name="reservationId" value="@reservation.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">ثبت نهایی</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,12 @@
+﻿@model DateTime?
+
+<div class="container mt-3">
+    <h2 class="text-center mb-4">مشاهده کتاب‌های امانت داده شده بعد از تاریخ مشخص</h2>
+    <form asp-action="BooksAfterDate" method="post">
+        <div class="mb-3">
+            <label for="afterDate" class="form-label">تاریخ:</label>
+            <input type="date" id="afterDate" name="afterDate" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">جستجو</button>
+    </form>
+</div>

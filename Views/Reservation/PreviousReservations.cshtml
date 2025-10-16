@@ -1,0 +1,22 @@
+﻿@model IEnumerable<LibrarySystem.Models.Reservation>
+
+<div class="container">
+    <h2 class="text-center my-4">رزروهای قبلی</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>نام کتاب</th>
+                <th>تاریخ رزرو</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var reservation in Model)
+            {
+                <tr>
+                    <td>@reservation.Book.Name</td>
+                    <td>@reservation.ReservationDate.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

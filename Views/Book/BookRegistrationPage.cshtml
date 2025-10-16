@@ -1,0 +1,31 @@
+﻿@model List<LibrarySystem.Models.Reservation>
+
+<div class="container mt-5">
+    <h2 class="text-center">مدیریت رزرو کتاب‌ها</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>کتاب</th>
+                <th>کاربر</th>
+                <th>تاریخ درخواست</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var reservation in Model)
+            {
+                <tr>
+                    <td>@reservation.Book.Name</td>
+                    <td>@reservation.User.FirstName @reservation.User.LastName (@reservation.Email)</td>
+                    <td>@reservation.ReservationDate.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <form asp-action="FinalizeRegistration" method="post">
+                            <input type="hidden" name="reservationId" value="@reservation.Id" />
+                            <button type="submit" class="btn btn-primary">تایید</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

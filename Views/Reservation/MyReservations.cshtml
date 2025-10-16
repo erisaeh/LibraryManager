@@ -1,0 +1,48 @@
+﻿@model IEnumerable<LibrarySystem.Models.Reservation>
+
+<div class="container">
+    <h2 class="text-center my-4">رزروهای من</h2>
+
+    @if (!Model.Any())
+    {
+        <p class="text-center text-muted">هیچ رزروی یافت نشد.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>نام کتاب</th>
+                    <th>تاریخ رزرو</th>
+                    <th>وضعیت</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reservation in Model)
+                {
+                    <tr>
+                        <td>@reservation.Book.Name</td>
+                        <td>@reservation.ReservationDate.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <span class="@(reservation.IsApproved ? "text-success" : "text-danger")">
+                                @if (reservation.IsActive)
+                                {
+                                    <span class="review-status">در حال بررسی</span>
+                                }
+                                else
+                                {
+                                    <span class="review-status">@((reservation.IsApproved ? "تایید شده" : "رد شده"))</span>
+                                }
+                            </span>
+
+                        </td>
+                        <td>   @if (reservation.Reason !=null) { <h2>   @reservation.Reason</h2>} </td>
+
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

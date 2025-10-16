@@ -1,0 +1,26 @@
+﻿<div class="container">
+    <h2 class="text-center my-4">لیست کتاب‌ها</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @if (Model.Any())
+        {
+            @foreach (var book in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <img class="card-img-top" src="@(string.IsNullOrEmpty(book.ImagePath) ? "/images/default-book.jpg" : book.ImagePath)" alt="تصویر کتاب">
+                        <div class="card-body">
+                            <h5 class="card-title">@book.Name</h5>
+                            <p class="card-text">@book.Description</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <p>کتابی یافت نشد.</p>
+            </div>
+        }
+    </div>
+</div>
